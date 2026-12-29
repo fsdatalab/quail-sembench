@@ -40,3 +40,15 @@ def test_no_raw_results_committed() -> None:
     repo = Path(__file__).resolve().parents[1]
     assert not list(repo.glob("results/*.jsonl"))
     assert not list(repo.glob("results/*.csv"))
+
+
+def test_quail_pin_is_exact_commit_sha() -> None:
+    import re
+    import tomllib
+
+    repo = Path(__file__).resolve().parents[1]
+    cfg = tomllib.loads((repo / "pyproject.toml").read_text())
+    deps = cfg["project"]["optional-dependencies"]["quail"]
+    assert any(
+        re.search(r"fsdatalab/quail\.git@[0-9a-f]{40}$", dep) for dep in deps
+    ), f"Expected pinned 40-char commit SHA, got: {deps}"

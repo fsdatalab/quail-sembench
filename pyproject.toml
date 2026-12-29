@@ -21,8 +21,7 @@ dependencies = [
 
 [project.optional-dependencies]
 quail = [
-    # Pin to exact fsdatalab/quail commit SHA once PRs #349, #415, #419, and #421 merge to main.
-    "quail @ git+https://github.com/fsdatalab/quail.git@main",
+    "quail @ git+https://github.com/fsdatalab/quail.git@06977d703d33098925ebbd1c2aded587c12b907c",
 ]
 modal = [
     "modal>=0.73",

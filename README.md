@@ -15,14 +15,12 @@ Raw result files stay out of git (stored in Modal volume `sembench-data:/results
 
 ## Quail Version Pin
 
-Running all 55 queries verbatim requires `fsdatalab/quail` at `main` after these four PRs merge:
+`pyproject.toml` pins `fsdatalab/quail` to commit [`06977d70`](https://github.com/fsdatalab/quail/commit/06977d703d33098925ebbd1c2aded587c12b907c), which includes all four PRs needed to run all 55 queries verbatim:
 
-- [fsdatalab/quail#349](https://github.com/fsdatalab/quail/pull/349): vision input-norm fix, transparent PNG white compositing, 512-token default plain-image cap, multi-way multimodal join fixes, `AS` aliases, Qwen3.5 2B spec.
-- [fsdatalab/quail#419](https://github.com/fsdatalab/quail/pull/419): shared document scan and KV reuse across self-join aliases.
-- [fsdatalab/quail#415](https://github.com/fsdatalab/quail/pull/415): native audio and unified vision support for `gemma-4-12b-fp8`.
 - [fsdatalab/quail#422](https://github.com/fsdatalab/quail/pull/422): `DISTINCT` per-key early-stop schema mapping for `NOT EXISTS` / `IN (SELECT ...)` with `AI.IF` (closes [#421](https://github.com/fsdatalab/quail/issues/421)).
-
-Once those PRs merge, update `pyproject.toml` to pin the exact `fsdatalab/quail` commit SHA.
+- [fsdatalab/quail#419](https://github.com/fsdatalab/quail/pull/419): shared document scan and KV reuse across self-join aliases.
+- [fsdatalab/quail#349](https://github.com/fsdatalab/quail/pull/349): vision input-norm fix, transparent PNG white compositing, 512-token default plain-image cap, multi-way multimodal join fixes, `AS` aliases, Qwen3.5 2B spec.
+- [fsdatalab/quail#415](https://github.com/fsdatalab/quail/pull/415): native audio and unified Gemma 4 12B vision support (`gemma-4-12b-fp8`).
 
 ## Setup
 
